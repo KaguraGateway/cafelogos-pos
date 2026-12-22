@@ -16,13 +16,13 @@ let package = Package(
         .package(url: "https://github.com/pointfreeco/swift-dependencies.git", from: "1.0.0"),
         .package(url: "https://github.com/pointfreeco/swift-composable-architecture", from: "1.18.0"),
         .package(url: "https://github.com/yaslab/ULID.swift.git", from: "1.3.0"),
-        .package(url: "https://github.com/realm/realm-swift.git", from: "10.52.0"),
+        .package(url: "https://github.com/realm/realm-swift.git", from: "20.0.6"),
         .package(url: "https://github.com/KaguraGateway/logosone.git", branch: "main"),
         .package(url: "https://github.com/apple/swift-protobuf.git", from: "1.29.0"),
         .package(url: "https://github.com/connectrpc/connect-swift.git", from: "1.0.2"),
         .package(url: "https://github.com/star-micronics/StarXpand-SDK-iOS", from: "2.8.0"),
         .package(url: "https://github.com/apple/swift-algorithms", from: "1.2.0"),
-        .package(url: "https://github.com/cybozu/WebUI.git", from: "3.0.0"),
+        .package(url: "https://github.com/cybozu/WebUI.git", from: "4.5.1"),
         .package(path: "./LogoREGICore")
     ],
     targets: [

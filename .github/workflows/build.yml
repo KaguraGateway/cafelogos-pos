@@ -7,14 +7,20 @@ on:
 
 jobs:
   build:
-    runs-on: macos-26
+    runs-on: xcode-27
 
     steps:
       - name: Checkout repo
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
 
-      - name: Select Xcode 26.0
-        run: sudo xcode-select -s /Applications/Xcode_26.0.app
+      # ランナーに入っている Xcode / シミュレータランタイムは以下で確認できる:
+      # https://github.com/actions/runner-images/blob/main/images/macos/xcode-27-arm64-Readme.md
+      # 選んだ Xcode に対応する iOS ランタイムがイメージに無いとビルドが失敗するので、
+      # バージョンを変えるときは README の "Installed SDKs" / "Installed Simulators" を確認すること
+      - name: Select Xcode 27.2
+        run: |
+          sudo xcode-select -s /Applications/Xcode_27.2.app
+          xcodebuild -version
 
       - name: Copy Signing.xcconfig
         run: cp Signing.xcconfig.example Signing.xcconfig
@@ -31,7 +37,7 @@ jobs:
           xcodebuild build \
             -workspace cafelogos-pos.xcworkspace \
             -scheme cafelogos-pos \
-            -destination 'platform=iOS Simulator,name=iPad Pro 11-inch (M4)' \
+            -destination 'generic/platform=iOS Simulator' \
             CODE_SIGNING_ALLOWED=NO \
             ENABLE_PREVIEWS=NO \
             ENABLE_SWIFT_MACROS=YES | \
