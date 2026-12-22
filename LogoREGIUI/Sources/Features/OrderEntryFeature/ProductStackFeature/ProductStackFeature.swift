@@ -4,7 +4,7 @@ import LogoREGICore
 
 @Reducer
 public struct ProductStackFeature {
-    @Reducer(state: .equatable)
+    @Reducer
     public enum Destination {
         case chooseCoffeeBrew(ChooseCoffeeBrewSheetFeature)
     }
@@ -99,3 +99,5 @@ public struct ProductStackFeature {
         .ifLet(\.$destination, action: \.destination)
     }
 }
+
+extension ProductStackFeature.Destination.State: Equatable {}
