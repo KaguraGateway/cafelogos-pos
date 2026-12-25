@@ -22,6 +22,8 @@ let package = Package(
         .package(url: "https://github.com/connectrpc/connect-swift.git", from: "1.0.2"),
         .package(url: "https://github.com/star-micronics/StarXpand-SDK-iOS", from: "2.8.0"),
         .package(url: "https://github.com/apple/swift-algorithms", from: "1.2.0"),
+        //TODO: ターゲットをiOS 26以上に変更したタイミングでWebUIを剥がす 43行目(.prduct(name: "WebUI",...))も忘れずに
+        //OrdersListViewも書き換える必要あるよ
         .package(url: "https://github.com/cybozu/WebUI.git", from: "4.5.1"),
         .package(path: "./LogoREGICore")
     ],
