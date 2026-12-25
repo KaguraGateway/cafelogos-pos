@@ -4,7 +4,7 @@ import ComposableArchitecture
 
 @Reducer
 public struct OrderBottomBarFeature {
-    @Reducer(state: .equatable)
+    @Reducer
     public enum Destination {
         case chooseOrderSheet(ChooseOrderSheetFeature)
     }
@@ -55,3 +55,5 @@ public struct OrderBottomBarFeature {
         .ifLet(\.$destination, action: \.destination)
     }
 }
+
+extension OrderBottomBarFeature.Destination.State: Equatable {}

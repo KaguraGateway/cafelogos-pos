@@ -11,7 +11,7 @@ import ComposableArchitecture
 
 @Reducer
 public struct AppFeature {
-   @Reducer(state: .equatable)
+   @Reducer
     public enum Path {
         case printerTest(PrinterTestFeature)
         case settings(SettingsFeature)
@@ -100,3 +100,5 @@ public struct AppFeature {
         .forEach(\.path, action: \.path)
     }
 }
+
+extension AppFeature.Path.State: Equatable {}
